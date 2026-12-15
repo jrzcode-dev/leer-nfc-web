@@ -1,45 +1,68 @@
 # Leer NFC desde una página web
 
-Una página web que lee stickers NFC desde el celular, **sin instalar ninguna aplicación**.
-Usa [Web NFC](https://developer.mozilla.org/docs/Web/API/Web_NFC_API) y funciona en **Chrome para Android**.
+Lee y graba stickers NFC desde el celular, **sin instalar ninguna aplicación**.
+Funciona en **Chrome para Android** con [Web NFC](https://developer.mozilla.org/docs/Web/API/Web_NFC_API).
 
-🔗 **Demo:** https://jrzcode-dev.github.io/leer-nfc-web/ (ábrela en Chrome desde tu Android)  
-🖥️ **Simulador para la compu:** https://jrzcode-dev.github.io/leer-nfc-web/?sim  
-📺 **Tutorial en YouTube:** _(próximamente en [JRZCODE](https://www.youtube.com/@jrzcode))_
+🔗 **Demo:** https://jrzcode-dev.github.io/leer-nfc-web/
+🖥️ **Simulador (compu):** https://jrzcode-dev.github.io/leer-nfc-web/?sim
+📺 **Tutorial:** [JRZCODE en YouTube](https://www.youtube.com/@jrzcode)
 
-## Qué necesitas
-- Un celular **Android con NFC** y **Chrome**.
-- Un sticker o tarjeta NFC (los **NTAG213/215** funcionan muy bien).
-- Que la página esté en **HTTPS**. GitHub Pages te lo da gratis.
+## Cómo usarlo
 
-> ⚠️ No funciona en iPhone: Safari no permite leer NFC desde una página web.
-
-## Probarlo
-1. Abre la demo desde Chrome en tu Android.
+1. Abre la demo en **Chrome desde tu Android** (con el NFC encendido).
 2. Toca **Empezar a leer** y acepta el permiso.
 3. Acerca un sticker a la parte de atrás del celular.
 
-En la computadora puedes ver cómo se ve con el simulador: `index.html?sim`.
+> ⚠️ No funciona en iPhone ni en Firefox. Necesitas **HTTPS** y un sticker **NTAG213/215**.
 
-## Cómo funciona (lo esencial)
+## Cómo funciona
+
+```mermaid
+flowchart LR
+    A[🏷️ Sticker NFC] -->|toque| B[📱 Android]
+    B --> C[🌐 Chrome]
+    C --> D[⚙️ nfc.js<br/>NDEFReader]
+    D --> E[📋 Número de serie<br/>+ contenido]
+```
+
+```mermaid
+sequenceDiagram
+    actor U as Tú
+    participant P as Página
+    participant C as Chrome
+    participant S as Sticker
+    U->>P: Toca "Empezar a leer"
+    P->>C: lector.scan()
+    C-->>U: ¿Permitir NFC?
+    U->>C: Permitir
+    S->>C: Acercas el sticker
+    C->>P: onreading(serialNumber, message)
+    P-->>U: Muestra la lectura
+```
+
+Lo esencial en código:
+
 ```js
 const lector = new NDEFReader();
-await lector.scan();                  // tiene que ir dentro de un clic del usuario
-lector.onreading = (evento) => {
-  console.log(evento.serialNumber);   // número de serie del sticker
-};
-```
-Y para grabar un texto en el sticker:
-```js
-await new NDEFReader().write("Hola JRZCODE"); // espera a que acerques un sticker
+await lector.scan();                          // dentro de un clic
+lector.onreading = (e) => console.log(e.serialNumber);
+
+await new NDEFReader().write("Hola JRZCODE"); // grabar texto
 ```
 
-El resto del código está en [`nfc.js`](nfc.js), comentado paso a paso.
+Todo lo demás está en [`nfc.js`](nfc.js), comentado paso a paso.
 
-## Publicarlo con GitHub Pages
-1. Haz un fork de este repositorio.
-2. En tu fork entra a **Settings → Pages**, elige la rama `main` y guarda.
-3. En un minuto tendrás tu página en `https://TU-USUARIO.github.io/leer-nfc-web/`.
+## Publica tu propia copia
 
-## Licencia
-MIT
+```mermaid
+flowchart LR
+    F[Fork] --> S[Settings] --> P[Pages] --> M[Rama main] --> G[Guardar] --> L[🔒 Tu página con HTTPS]
+```
+
+Queda en `https://TU-USUARIO.github.io/leer-nfc-web/`.
+
+---
+
+👋 **¡Gracias por pasar!** Soy Juan Zamora. Si este código te sirvió, deja una ⭐, cuéntame en los comentarios del video qué construiste y suscríbete a [JRZCODE](https://www.youtube.com/@jrzcode) para el siguiente paso: conectar las lecturas a una API y a una base de datos.
+
+Licencia MIT
