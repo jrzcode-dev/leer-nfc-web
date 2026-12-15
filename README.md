@@ -5,7 +5,7 @@ Funciona en **Chrome para Android** con [Web NFC](https://developer.mozilla.org/
 
 🔗 **Demo:** https://jrzcode-dev.github.io/leer-nfc-web/
 🖥️ **Simulador (compu):** https://jrzcode-dev.github.io/leer-nfc-web/?sim
-📺 **Tutorial:** [JRZCODE en YouTube](https://www.youtube.com/@jrzcode)
+📺 **Tutorial en video:** https://youtu.be/zxB5TS46exo
 
 ## Cómo usarlo
 
