@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leer NFC desde una página web</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <main>
+    <h1>Leer NFC desde la web</h1>
+    <p class="sub">Chrome en Android · sin instalar nada</p>
+
+    <!-- scan() solo funciona después de un toque del usuario: por eso hay un botón -->
+    <button id="escanear">Empezar a leer</button>
+    <button id="simular" hidden>Simular un toque</button>
+
+    <!-- Escribir: graba un texto en el sticker desde la misma página -->
+    <div class="grabar">
+      <input id="texto" value="Hola JRZCODE" maxlength="100" aria-label="Texto para grabar">
+      <button id="grabar">Grabar en un sticker</button>
+    </div>
+
+    <p id="estado">Toca el botón y acerca un sticker NFC a la parte de atrás del celular.</p>
+
+    <ul id="lecturas"></ul>
+  </main>
+
+  <footer>Código abierto · JRZCODE</footer>
+  <script src="nfc.js"></script>
+</body>
+</html>
